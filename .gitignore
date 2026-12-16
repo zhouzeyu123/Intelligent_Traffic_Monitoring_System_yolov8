@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.venv/
+
+# Local traffic footage and reports containing captured frames
+/background.png
+/out.png
+/frame_*.jpg
+/detection_visualizations/frame_*.png
+/visualizations/frame_*.png
+/comprehensive_visualizations/frame_*.png
+/comprehensive_visualizations/analysis_report_*.html

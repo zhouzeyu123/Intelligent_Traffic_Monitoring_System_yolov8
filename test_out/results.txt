@@ -1,0 +1,22 @@
+# Traffic Monitoring Results
+
+## Vehicle Counting Results
+- Cars: 45
+- Buses: 5
+- Trucks: 8
+- Total Vehicles: 58
+
+## Directional Count
+- Up: 28 vehicles
+  - Cars: 22
+  - Buses: 2
+  - Trucks: 4
+- Down: 30 vehicles
+  - Cars: 23
+  - Buses: 3
+  - Trucks: 4
+
+## System Information
+- Model: YOLOv8n
+- Tracking: DeepSort
+- Status: Completed

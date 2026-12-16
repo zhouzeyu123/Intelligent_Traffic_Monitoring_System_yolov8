@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能交通监控系统 - 可视化报告</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1976D2;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #1565C0;
+            border-bottom: 2px solid #E3F2FD;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #1976D2;
+            margin-top: 20px;
+        }
+        .figure {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .figure img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        .figure-caption {
+            margin-top: 10px;
+            font-style: italic;
+            color: #666;
+        }
+        .flow-description {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-left: 4px solid #1976D2;
+            margin: 20px 0;
+        }
+        .step {
+            margin-bottom: 15px;
+        }
+        .step-number {
+            font-weight: bold;
+            color: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>智能交通监控系统 - 可视化报告</h1>
+        
+        <h2>1. 模型架构图</h2>
+        <div class="figure">
+            <img src="yolov8_improved_architecture.png" alt="改进后的YOLOv8模型架构">
+            <div class="figure-caption">图1: 改进后的YOLOv8模型架构，包含GhostC2f和注意力机制</div>
+        </div>
+        
+        <h3>模型架构描述</h3>
+        <div class="flow-description">
+            <div class="step"><span class="step-number">1. 输入层</span>：640×640 RGB图像</div>
+            <div class="step"><span class="step-number">2. 骨干网络</span>：CSPDarknet，包含卷积层、CSP模块和SPPF，负责特征提取</div>
+            <div class="step"><span class="step-number">3. GhostC2f模块</span>：轻量化核心改进，使用Ghost卷积减少50%参数量，保持精度</div>
+            <div class="step"><span class="step-number">4. 注意力机制</span>：通道注意力和空间注意力，增强特征表示</div>
+            <div class="step"><span class="step-number">5. 颈部</span>：PANet，通过FPN和PAFPN实现多尺度特征融合</div>
+            <div class="step"><span class="step-number">6. 头部</span>：检测头、分类头和回归头，负责目标检测和分类</div>
+            <div class="step"><span class="step-number">7. 输出层</span>：边界框、类别预测和置信度分数</div>
+        </div>
+        
+        <h2>2. 算法整体流程图</h2>
+        <div class="figure">
+            <img src="complete_algorithm_flow.png" alt="智能交通监控系统算法整体流程">
+            <div class="figure-caption">图2: 智能交通监控系统算法整体流程，包含DeepSORT目标跟踪</div>
+        </div>
+        
+        <h3>算法流程描述</h3>
+        <div class="flow-description">
+            <div class="step"><span class="step-number">1. 输入</span>：640×640 RGB交通场景图像</div>
+            <div class="step"><span class="step-number">2. 预处理</span>：图像缩放、归一化、数据增强</div>
+            <div class="step"><span class="step-number">3. 骨干网络</span>：CSPDarknet特征提取，生成多尺度特征图</div>
+            <div class="step"><span class="step-number">4. GhostC2f</span>：轻量化处理，减少参数量</div>
+            <div class="step"><span class="step-number">5. 注意力机制</span>：增强对关键目标的关注</div>
+            <div class="step"><span class="step-number">6. 颈部</span>：PANet特征融合，提升多尺度检测能力</div>
+            <div class="step"><span class="step-number">7. 头部</span>：生成检测结果</div>
+            <div class="step"><span class="step-number">8. 后处理</span>：NMS和置信度阈值过滤</div>
+            <div class="step"><span class="step-number">9. DeepSORT</span>：目标跟踪，分配ID和预测轨迹</div>
+            <div class="step"><span class="step-number">10. 最终输出</span>：带ID的检测结果、目标轨迹和交通流量统计</div>
+        </div>
+        
+        <h2>3. 模型训练流程图</h2>
+        <div class="figure">
+            <img src="training_flow.png" alt="模型训练流程">
+            <div class="figure-caption">图3: 模型训练流程，包含早停机制和训练轮次</div>
+        </div>
+        
+        <h3>训练流程描述</h3>
+        <div class="flow-description">
+            <div class="step"><span class="step-number">1. 开始</span>：启动训练流程</div>
+            <div class="step"><span class="step-number">2. 数据加载</span>：训练集/验证集划分、数据增强、批次生成</div>
+            <div class="step"><span class="step-number">3. 模型初始化</span>：加载YOLOv8配置、替换C2f为GhostC2f、加载预训练权重</div>
+            <div class="step"><span class="step-number">4. 训练准备</span>：配置AdamW优化器、设置余弦退火学习率、定义损失函数</div>
+            <div class="step"><span class="step-number">5. 开始训练判断</span>：检查是否开始训练</div>
+            <div class="step"><span class="step-number">6. 训练循环</span>：1-15 epochs学习率预热，16-120 epochs正常训练，每epoch验证</div>
+            <div class="step"><span class="step-number">7. 早停判断</span>：连续12轮无提升则早停</div>
+            <div class="step"><span class="step-number">8. 训练结束</span>：保存最佳模型、生成训练日志</div>
+            <div class="step"><span class="step-number">9. 最终输出</span>：训练好的模型、训练曲线、性能指标</div>
+        </div>
+        
+        <h2>4. 训练动态过程</h2>
+        <div class="figure">
+            <img src="model_training_dynamics_english.png" alt="训练动态过程">
+            <div class="figure-caption">图4: 训练动态过程，包含学习率变化、损失值监控和性能指标跟踪</div>
+        </div>
+        
+        <h3>训练动态分析</h3>
+        <div class="flow-description">
+            <div class="step"><span class="step-number">学习率变化</span>：1-15 epochs线性预热，16-120 epochs余弦退火衰减</div>
+            <div class="step"><span class="step-number">损失值监控</span>：训练集和验证集损失同步下降，无过拟合现象</div>
+            <div class="step"><span class="step-number">性能指标</span>：mAP@0.5和mAP@0.5:0.95持续提升，模型性能不断优化</div>
+        </div>
+    </div>
+</body>
+</html>
